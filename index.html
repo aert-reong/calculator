@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eee;
+    text-align: center;
+  }
+
+  @media (max-width:540px) {
+    .empty { display: none; }
+    .vertical { display: block; }
+    .horizontal { display: none; }
+  }
+
+  @media (max-width:360px) {
+    .empty { display: block; }
+    .vertical { display: none; }
+    .horizontal { display: none; }
+  }
+
+  @media (min-width:541px) {
+    .empty { display: none; }
+    .vertical { display: none; }
+    .horizontal { display: block; }
+  }
+
+  table {
+    margin: 20px auto;
+    background: #ddd;
+    padding: 10px;
+    border-collapse: separate;
+    border-spacing: 5px;
+    border-radius: 8px;
+  }
+
+  td {
+    width: 60px;
+    height: 60px;
+  }
+
+  button {
+    width: 100%;
+    height: 100%;
+    font-size: 14px;
+    border: none;
+    background: #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  button:hover { background: #bbb; }
+
+  .op { background: #f4c20d; font-weight: bold; }
+  .opp { background: #ffffff; font-weight: bold; }
+
+  .display {
+    background: white;
+    text-align: right;
+    padding-right: 15px;
+    height: 60px;
+    border-radius: 4px;
+  }
+
+  #display-v, #display-h {
+    font-size: 28px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="empty"><p>표시할수 없음</p></div>
+
+<!-- 세로 -->
+<div class="vertical">
+<table>
+  <tr><td colspan="4" class="display"><span id="display-v">0</span></td></tr>
+
+  <tr>
+    <td><button data-action="backspace">←</button></td>
+    <td><button data-action="taxCalc">TEX</button></td>
+    <td><button data-action="exchangeCalc">환율</button></td>
+    <td><button data-action="historyView">기록</button></td>
+  </tr>
+
+  <tr>
+    <td><button data-action="clearEntry">CE</button></td>
+    <td><button data-action="sqrtFunc">√x</button></td>
+    <td><button data-action="percentFunc">%</button></td>
+    <td><button class="op" data-action="operator" data-value="/">÷</button></td>
+  </tr>
+
+  <tr>
+    <td><button class="opp" data-action="number" data-value="7">7</button></td>
+    <td><button class="opp" data-action="number" data-value="8">8</button></td>
+    <td><button class="opp" data-action="number" data-value="9">9</button></td>
+    <td><button class="op" data-action="operator" data-value="*">×</button></td>
+  </tr>
+
+  <tr>
+    <td><button class="opp" data-action="number" data-value="4">4</button></td>
+    <td><button class="opp" data-action="number" data-value="5">5</button></td>
+    <td><button class="opp" data-action="number" data-value="6">6</button></td>
+    <td><button class="op" data-action="operator" data-value="-">-</button></td>
+  </tr>
+
+  <tr>
+    <td><button class="opp" data-action="number" data-value="1">1</button></td>
+    <td><button class="opp" data-action="number" data-value="2">2</button></td>
+    <td><button class="opp" data-action="number" data-value="3">3</button></td>
+    <td><button class="op" data-action="operator" data-value="+">+</button></td>
+  </tr>
+
+  <tr>
+    <td><button class="opp" data-action="number" data-value="0">0</button></td>
+    <td><button class="opp" data-action="dot">.</button></td>
+    <td><button class="opp" data-action="signChange">+/-</button></td>
+    <td><button class="op" data-action="equal">=</button></td>
+  </tr>
+
+  <tr>
+    <td><button data-action="piFunc">π</button></td>
+    <td><button data-action="squareFunc">x²</button></td>
+    <td><button data-action="round0">R0</button></td>
+    <td><button data-action="round2">R2</button></td>
+  </tr>
+  <tr>
+      <td colspan="7" style="text-align:center; padding-top:5px;">
+        <a href="#" style="color: blue; font-weight: bold; text-decoration: none; font-size:14px;">
+          Get a Widget for this Calculator
+        </a>
+      </td>
+    </tr>
+</table>
+</div>
+
+<!-- 가로 -->
+<div class="horizontal">
+<table>
+  <tr>
+    <td colspan="7" class="display"><span id="display-h">0</span></td>
+  </tr>
+
+  <tr>
+    <td><button data-action="backspace">←</button></td>
+    <td><button data-action="taxCalc">TEX</button></td>
+    <td><button class="opp" data-action="number" data-value="7">7</button></td>
+    <td><button class="opp" data-action="number" data-value="8">8</button></td>
+    <td><button class="opp" data-action="number" data-value="9">9</button></td>
+    <td><button class="op" data-action="operator" data-value="/">÷</button></td>
+    <td><button data-action="round2">R2</button></td>
+  </tr>
+
+  <tr>
+    <td><button data-action="exchangeCalc">환율</button></td>
+    <td><button data-action="historyView">기록</button></td>
+    <td><button class="opp" data-action="number" data-value="4">4</button></td>
+    <td><button class="opp" data-action="number" data-value="5">5</button></td>
+    <td><button class="opp" data-action="number" data-value="6">6</button></td>
+    <td><button class="op" data-action="operator" data-value="*">×</button></td>
+    <td><button data-action="round0">R0</button></td>
+  </tr>
+
+  <tr>
+    <td><button data-action="piFunc">π</button></td>
+    <td><button data-action="squareFunc">x²</button></td>
+    <td><button class="opp" data-action="number" data-value="1">1</button></td>
+    <td><button class="opp" data-action="number" data-value="2">2</button></td>
+    <td><button class="opp" data-action="number" data-value="3">3</button></td>
+    <td><button class="op" data-action="operator" data-value="-">-</button></td>
+    <td><button data-action="clearEntry">CE</button></td>
+  </tr>
+
+  <tr>
+    <td><button data-action="sqrtFunc">√x</button></td>
+    <td><button data-action="percentFunc">%</button></td>
+    <td><button class="opp" data-action="number" data-value="0">0</button></td>
+    <td><button class="opp" data-action="dot">.</button></td>
+    <td><button class="opp" data-action="signChange">+/-</button></td>
+    <td><button class="op" data-action="operator" data-value="+">+</button></td>
+    <td><button class="op" data-action="equal">=</button></td>
+  </tr>
+  <tr>
+      <td colspan="7" style="text-align:center; padding-top:5px;">
+        <a href="#" style="color: blue; font-weight: bold; text-decoration: none; font-size:14px;">
+          Get a Widget for this Calculator
+        </a>
+      </td>
+    </tr>
+</table>
+</div>
+<div style="text-align:center; margin-top:20px; font-size:14px; color:#555;">
+  학번: 20253469, 이름: 정소영
+</div>
+<script>
+let curValue = 0;
+let operator = null;
+let isNew = true;
+let history = [];
+
+function getDisplay() {
+  return window.innerWidth <= 540
+    ? document.getElementById("display-v")
+    : document.getElementById("display-h");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const action = btn.dataset.action;
+      const value = btn.dataset.value;
+
+      switch (action) {
+        case "number": numberButton(value); break;
+        case "operator": operatorButton(value); break;
+        case "equal": equalButton(); break;
+        case "clearEntry": clearEntry(); break;
+        case "sqrtFunc": sqrtFunc(); break;
+        case "percentFunc": percentFunc(); break;
+        case "dot": dotButton(); break;
+        case "signChange": signChange(); break;
+        case "round2": round2(); break;
+        case "round0": round0(); break;
+        case "piFunc": piFunc(); break;
+        case "squareFunc": squareFunc(); break;
+        case "backspace": backspace(); break;
+
+        case "taxCalc": taxCalc(); break;
+        case "exchangeCalc": exchangeCalc(); break;
+        case "historyView": historyView(); break;
+      }
+    });
+  });
+});
+
+function numberButton(num) {
+  const display = getDisplay();
+  if (display.innerHTML === "0" || isNew) {
+    display.innerHTML = num;
+    isNew = false;
+  } else {
+    display.innerHTML += num;
+  }
+}
+
+function operatorButton(op) {
+  const display = getDisplay();
+  curValue = parseFloat(display.innerHTML);
+  operator = op;
+  isNew = true;
+}
+
+function equalButton() {
+  const display = getDisplay();
+  let newValue = parseFloat(display.innerHTML);
+
+  if (operator === "+") curValue += newValue;
+  else if (operator === "-") curValue -= newValue;
+  else if (operator === "*") curValue *= newValue;
+  else if (operator === "/") curValue /= newValue;
+
+  display.innerHTML = curValue;
+  history.push(`계산: ${curValue}`);
+  operator = null;
+  isNew = true;
+}
+
+function clearEntry() {
+  getDisplay().innerHTML = "0";
+  isNew = true;
+}
+
+function sqrtFunc() {
+  const display = getDisplay();
+  display.innerHTML = Math.sqrt(parseFloat(display.innerHTML));
+  isNew = true;
+}
+
+function percentFunc() {
+  const display = getDisplay();
+  display.innerHTML = parseFloat(display.innerHTML) / 100;
+  isNew = true;
+}
+
+function dotButton() {
+  const display = getDisplay();
+  if (!display.innerHTML.includes(".")) display.innerHTML += ".";
+}
+
+function signChange() {
+  const display = getDisplay();
+  display.innerHTML = parseFloat(display.innerHTML) * -1;
+}
+
+function round2() {
+  const display = getDisplay();
+  display.innerHTML = parseFloat(display.innerHTML).toFixed(2);
+}
+
+function round0() {
+  const display = getDisplay();
+  display.innerHTML = Math.round(parseFloat(display.innerHTML));
+}
+
+function piFunc() {
+  getDisplay().innerHTML = Math.PI;
+  isNew = true;
+}
+
+function squareFunc() {
+  const display = getDisplay();
+  let v = parseFloat(display.innerHTML);
+  display.innerHTML = v * v;
+  isNew = true;
+}
+
+function backspace() {
+  const display = getDisplay();
+  let v = display.innerHTML.slice(0, -1);
+  display.innerHTML = v === "" ? "0" : v;
+}
+
+/* ===== 새 기능 ===== */
+
+function taxCalc() {
+  const display = getDisplay();
+  let v = parseFloat(display.innerHTML);
+  let result = v * 1.1; // 10% 세금
+
+  history.push(`세금: ${v} → ${result}`);
+  display.innerHTML = result;
+  isNew = true;
+}
+
+function exchangeCalc() {
+  const display = getDisplay();
+  let usd = parseFloat(display.innerHTML);
+  let krw = usd * 1480;
+
+  history.push(`환율: $${usd} → ₩${krw}`);
+  display.innerHTML = krw;
+  isNew = true;
+}
+
+function historyView() {
+  alert(history.length ? history.join("\n") : "기록 없음");
+}
+</script>
+
+</body>
+<div style="width:90%; max-width:600px; margin:20px auto; text-align:left; background:#fff; padding:15px; border-radius:8px; font-size:14px; line-height:1.6;">
+
+  <h3>!기능 설명!</h3>
+
+   <p><b>←  기능</b><br>
+  입력된 숫자의 마지막 한 글자만 삭제하는 기능입니다.<br>
+  (단, 화면에 보이는 값인 '숫자' , '.' , '+/-' 만 삭제가 가능합니다.)
+  예: -12.3  →  -12.  →  -12  →  -1  →  -</p>
+
+  <p><b>세금 기능</b><br>
+  현재 계산기에 표시된 숫자에 부가세 10%를 자동으로 추가하여 최종 금액을 계산하는 기능입니다.<br>
+  숫자를 누르고 세금버튼을 누르면 세금값이 나옵니다.<br>
+  예: 1000 → 1100</p>
+
+  <p><b>환율 기능</b><br>
+  입력된 금액(USD 기준)을 원화(KRW)로 변환합니다.<br>
+  숫자를 누르고 환율버튼을 누르면 환율값이 나옵니다.<br>
+  (단, 기본 환율은 1달러 = 1480원으로 설정되어 있습니다.)<br>
+  예: 10 → 14,800원</p>
+
+  <p><b>기록 기능</b><br>
+  사용자가 수행한 계산 및 변환 결과를 저장하고 확인할 수 있는 기능입니다.<br>
+  기록 버튼을 누르면 지금까지의 계산 기록이 표시됩니다.<br>
+  (단, '환율' , '기록' , '=' 버튼을 눌렀을때만 기록이 저장됩니다.)<br>
+  환율은 '환율: $1 → ₩1480'으로 나오고, 세금은 '세금: 60 → 66'으로 나옵니다.<br>
+  계산의 같은 경우는 '계산: 18' 같이 계산 값이 나옵니다.<br>
+  만약 계산을 하지않고 기록 버튼을 누르면 '기록 없음'이라고 나옵니다.
+ </p>
+
+</div>
+</html>
